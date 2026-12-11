@@ -58,7 +58,9 @@ Example submission:
 
 All questions are optional but at least one nonempty answer is required. No names or contact details are requested. Text is limited to 10,000 characters per answer; JSON requests are limited to 128 KiB, including streamed bodies. Unknown questions, fields, options, duplicate choices, wrong section answers, invalid matrix aspects and invalid scores are rejected with 422. Matrix values are strings `1`–`5` or `Not applicable`; recommendation scores are integers 0–10 (booleans rejected). Text questions retain their original open-ended wording. Questions with lists but no explicit selection instruction use multiple choice except questions 1, 5, 22, 23 and 27, which use a single selection. Question 19 remains free text, allowing priorities outside the topic list. “Other” is an explicit option; use the relevant open text questions for detail.
 
-A successful submission returns 201, a UUID and a thank-you message. Storage failures return 503 without database details. Browser errors preserve entered answers; navigating away warns about unsaved changes. There is no autosave. Each submit creates a new record; retries after a lost response can create duplicates. Full and section forms are independent: analytics are separated by form and should not be combined as unique member counts. No respondent identifier or tracking cookie is created.
+A successful submission returns 201, a UUID and a thank-you message. Storage failures return 503 without database details. Browser errors preserve entered answers; navigating away warns about unsaved changes. There is no autosave. Each submit creates a new record; retries after a lost response can create duplicates. Full and section forms are independent: analytics are separated by form and should not be combined as unique member counts. No tracking cookie is created. To keep one person's forms together, the form page generates a random 32-hex-character ID, stores it in that browser's `localStorage` (`cs-respondent`) and sends it as `respondent` with each submission. It is not derived from name, IP address or device, follows the browser rather than the person (another device or a private window counts as a new respondent), and is omitted when storage is unavailable. API clients may leave it out.
+
+Each form ends with an optional email field for people who want a follow-up. When given, it is stored as the `email` property of that `Submission` (not in `original_json`), which makes that submission, and through the `Respondent` link the other forms from the same browser, identifiable to anyone with database access. It is personal data: keep it to organisers, use it only for follow-up and delete it on request (`MATCH (s:Submission {email:$email}) REMOVE s.email`). The analytics API never returns it; use the follow-up query in `analytics.cypher`.
 
 ## Graph model
 
@@ -69,16 +71,17 @@ Each record has `:Submission` plus exactly one server-selected endpoint label:
 | member-feedback | MemberFeedback |
 | section-1 … section-11 | Section1Feedback … Section11Feedback |
 
-`Submission` properties: UUID `id`, `form`, versioned `survey`, UTC database `created_at`, and `original_json` (serialized JSON string). Serialization preserves the submitted JSON object semantically, including text; whitespace and key formatting of the HTTP body are not retained. JSON objects are never assigned as Neo4j properties.
+`Submission` properties: UUID `id`, `form`, versioned `survey`, UTC database `created_at`, `original_json` (serialized JSON string) and, only when the person supplied one, `email`. Serialization preserves the submitted JSON object semantically, including text; whitespace and key formatting of the HTTP body are not retained. JSON objects are never assigned as Neo4j properties.
 
 ```text
 (:Submission:MemberFeedback)-[:SELECTED]->(:Option)
 (:Question)-[:HAS_OPTION]->(:Option)
+(:Respondent)-[:SUBMITTED]->(:Submission)
 ```
 
 Question keys include survey version. Option identity is `(survey, question, value)`, so identical captions such as “Other” are not merged across questions. Matrix aspects have individual keys such as `q6:Communication`. Recommendation scores are choices under `q49`; the explanation stays in original JSON. Free text stays in JSON and is not turned into options. The original record and all graph projections are written in a single managed transaction. Labels come only from the fixed registry, never from client input. Values use Cypher parameters. UUIDs are generated outside retryable transaction callbacks.
 
-Unique constraints cover submission ID, `(survey,key)` for Question and `(survey,question,value)` for Option. Source: `app/store.py`; install with `app.init_db`. Changing the survey requires a new survey version in `app/store.py` and an explicit migration plan; do not silently change option meanings after collecting responses.
+`Respondent` has `survey`, `id` (the browser's random ID) and `first_seen`; the ID is not copied into `original_json`. Submissions sent without an ID have no `Respondent`. Unique constraints cover submission ID, `(survey,key)` for Question, `(survey,question,value)` for Option and `(survey,id)` for Respondent. Source: `app/store.py`; install with `app.init_db`. Changing the survey requires a new survey version in `app/store.py` and an explicit migration plan; do not silently change option meanings after collecting responses.
 
 `analytics.cypher` contains selection frequencies, submission totals, topic co-occurrences, score distribution and a Neo4j Browser graph query. Execute its statements individually with the displayed parameters. The API returns observed choices only (unselected options are absent) and counts selections per question, not percentages or unique members. Matrix dimensions are separate questions. It never returns original text. Counts for small groups may still be identifying: keep the API token with organisers and review aggregation thresholds before publishing results. Administrators with database access can read original submissions.
 

@@ -68,7 +68,7 @@ def submit(form: str, payload: Submission, request: Request):
         choices = validate(form,payload)
     except ValueError as exc:
         raise HTTPException(422,str(exc))
-    record = {'id':str(uuid4()),'form':form,'original_json':json.dumps(payload.model_dump(),ensure_ascii=False,separators=(',',':'))}
+    record = {'id':str(uuid4()),'form':form,'respondent':payload.respondent,'email':payload.email,'original_json':json.dumps(payload.model_dump(exclude={'respondent','email'}),ensure_ascii=False,separators=(',',':'))}
     try:
         request.app.state.store.save(FORMS[form][0],record,choices)
     except Exception:

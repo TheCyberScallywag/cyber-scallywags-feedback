@@ -87,7 +87,7 @@ def test_size_and_storage_failure(client,monkeypatch):
 
 def test_constraint_and_transaction_queries():
     from app.store import Store,CONSTRAINTS
-    assert len(CONSTRAINTS)==3
+    assert len(CONSTRAINTS)==4
     class Result:
         def consume(self): pass
     calls=[]
@@ -105,3 +105,33 @@ def test_constraint_and_transaction_queries():
     assert ':Submission:Section1Feedback' in calls[0][0]
     assert 'MERGE (o:Option {survey:$survey, question:c.question, value:c.value})' in calls[1][0]
     assert calls[1][1]['choices'][0]['value']=='Beginner'
+    assert len(calls)==2
+    assert 'email:$email' in calls[0][0] and calls[0][1]['email'] is None
+    store.save('Section1Feedback',{'id':'id','form':'section-1','original_json':'{}','respondent':'ab'*16},[])
+    assert 'MERGE (r:Respondent {survey:$survey, id:$respondent})' in calls[3][0]
+    assert calls[3][1]['respondent']=='ab'*16
+
+def test_optional_email(client):
+    c,s=client
+    assert c.post('/api/forms/section-1/submissions',json={'answers':{'q1':'Beginner'},'email':'sam@example.org'}).status_code==201
+    assert s.saved[0][1]['email']=='sam@example.org'
+    assert json.loads(s.saved[0][1]['original_json'])=={'answers':{'q1':'Beginner'}}
+    assert c.post('/api/forms/section-1/submissions',json={'answers':{'q1':'Beginner'}}).status_code==201
+    assert s.saved[1][1]['email'] is None
+    for bad in ['','nope','a@b','a b@c.de','a@b@c.de','x'*250+'@b.de',5]:
+        assert c.post('/api/forms/section-1/submissions',json={'answers':{'q1':'Beginner'},'email':bad}).status_code==422
+    assert c.post('/api/forms/section-1/submissions',json={'answers':{},'email':'sam@example.org'}).status_code==422
+    assert len(s.saved)==2
+
+def test_respondent_grouping(client):
+    c,s=client
+    rid='0123456789abcdef'*2
+    assert c.post('/api/forms/section-1/submissions',json={'answers':{'q1':'Beginner'},'respondent':rid}).status_code==201
+    assert c.post('/api/forms/member-feedback/submissions',json={'answers':{'q1':'Beginner'},'respondent':rid}).status_code==201
+    assert [x[1]['respondent'] for x in s.saved]==[rid,rid]
+    assert json.loads(s.saved[0][1]['original_json'])=={'answers':{'q1':'Beginner'}}
+    assert c.post('/api/forms/section-1/submissions',json={'answers':{'q1':'Beginner'}}).status_code==201
+    assert s.saved[2][1]['respondent'] is None
+    for bad in ['short','G'*32,'A'*32,123,"x' OR 1=1"]:
+        assert c.post('/api/forms/section-1/submissions',json={'answers':{'q1':'Beginner'},'respondent':bad}).status_code==422
+    assert len(s.saved)==3

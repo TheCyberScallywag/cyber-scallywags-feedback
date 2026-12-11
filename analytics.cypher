@@ -18,3 +18,15 @@ RETURN toInteger(o.value) AS score,count(DISTINCT s) AS responses ORDER BY score
 // A graph view for Neo4j Browser.
 MATCH p=(s:Submission {form:$form,survey:$survey})-[:SELECTED]->(o:Option)<-[:HAS_OPTION]-(q:Question)
 RETURN p LIMIT 200;
+// Forms grouped by respondent (anonymous per-browser ID), in the order they were sent.
+MATCH (r:Respondent {survey:$survey})-[:SUBMITTED]->(s:Submission)
+WITH r, s ORDER BY s.created_at
+RETURN r.id AS respondent, count(s) AS submissions, collect(s.form) AS forms ORDER BY submissions DESC;
+// Everything one respondent selected, across all their forms.
+MATCH (r:Respondent {survey:$survey})-[:SUBMITTED]->(s:Submission)-[:SELECTED]->(o:Option)
+RETURN r.id AS respondent, o.question AS question, collect(DISTINCT o.value) AS selected ORDER BY respondent, question;
+// Follow-up contacts: people who left an email, with every form from the same browser. Contains personal data.
+MATCH (e:Submission {survey:$survey}) WHERE e.email IS NOT NULL
+OPTIONAL MATCH (r:Respondent)-[:SUBMITTED]->(e)
+OPTIONAL MATCH (r)-[:SUBMITTED]->(s:Submission)
+RETURN e.email AS email, r.id AS respondent, collect(DISTINCT coalesce(s.form, e.form)) AS forms, collect(DISTINCT coalesce(s.id, e.id)) AS submission_ids ORDER BY email;
