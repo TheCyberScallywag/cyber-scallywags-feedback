@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Member feedback · Cyber Scallywags</title><style>body{font:17px system-ui;max-width:900px;margin:2rem auto;padding:1rem;background:#101b2b;color:#edf6ff}fieldset{border:1px solid #537086;border-radius:10px;padding:1.3rem;margin:1.6rem 0}legend{font-weight:700}label{display:block;margin:.6rem 0}textarea,select,button{font:inherit;padding:.6rem;max-width:100%}textarea{box-sizing:border-box;width:100%;min-height:110px}a{color:#75e1ca}button{background:#75e1ca;border:0;border-radius:6px;cursor:pointer}#status{white-space:pre-wrap}small{color:#c0d5e6}</style><a href="/">← All forms</a><h1>Your voice matters</h1><p>Be open, honest and frank. Help us Play, Learn, Share and Grow. All questions are optional; please answer at least one. Avoid including sensitive personal details. Answers stay in this page until you submit or leave.</p><form id="survey">
+{% for q in questions %}
+{% if loop.first or q.section != questions[loop.index0-1].section %}<h2>{{q.section}}</h2>{% endif %}
+<fieldset data-id="{{q.id}}" data-kind="{{q.kind}}"><legend>{{q.number}}. {{q.title}}</legend>
+{% if q.kind == 'text' %}<textarea aria-label="{{q.title}}" maxlength="10000"></textarea>
+{% elif q.kind == 'matrix' %}<small>1 = Very poor · 5 = Excellent. Leave blank to skip.</small>{% for aspect in q.options %}<label>{{aspect}} <select data-aspect="{{aspect}}"><option value="">Skip</option>{% for v in ['1','2','3','4','5','Not applicable'] %}<option>{{v}}</option>{% endfor %}</select></label>{% endfor %}
+{% elif q.kind == 'rating' %}<label>Recommendation score <select><option value="">Skip</option>{% for v in range(11) %}<option>{{v}}</option>{% endfor %}</select></label><small>0 = Not at all likely · 10 = Extremely likely</small><label>Please explain your rating<textarea maxlength="10000"></textarea></label>
+{% elif q.kind == 'single' %}<label>Choose one <select><option value="">Skip</option>{% for option in q.options %}<option>{{option}}</option>{% endfor %}</select></label>
+{% else %}<small>Select all that apply.</small>{% for option in q.options %}<label><input type="checkbox" value="{{option}}"> {{option}}</label>{% endfor %}{% endif %}</fieldset>{% endfor %}
+<button id="send" type="submit">Send feedback</button><p id="status" role="status" aria-live="polite"></p></form>
+<script>
+let submitted=false;let dirty=false;
+document.querySelector('form').addEventListener('input',()=>dirty=true);
+window.addEventListener('beforeunload',e=>{if(dirty&&!submitted){e.preventDefault();e.returnValue='';}});
+document.querySelector('form').addEventListener('submit',async e=>{
+e.preventDefault();const answers={}; const status=document.querySelector('#status');const button=document.querySelector('#send');
+for(const f of document.querySelectorAll('fieldset')){let value;const kind=f.dataset.kind;
+if(kind==='text'){value=f.querySelector('textarea').value;if(!value.trim())continue;}
+else if(kind==='multi'){value=[...f.querySelectorAll('input:checked')].map(x=>x.value);if(!value.length)continue;}
+else if(kind==='matrix'){value={};for(const s of f.querySelectorAll('select'))if(s.value)value[s.dataset.aspect]=s.value;if(!Object.keys(value).length)continue;}
+else if(kind==='rating'){const score=f.querySelector('select').value;if(score===''){if(f.querySelector('textarea').value.trim()){status.textContent='Please choose a score for question 49, or clear its explanation.';return;}continue;}value={score:Number(score),explanation:f.querySelector('textarea').value};}
+else{value=f.querySelector('select').value;if(!value)continue;}answers[f.dataset.id]=value;}
+if(!Object.keys(answers).length){status.textContent='Please answer at least one question.';return;}
+button.disabled=true;status.textContent='Sending…';
+try{const r=await fetch('/api/forms/{{form}}/submissions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({answers})});const data=await r.json();if(!r.ok)throw new Error(typeof data.detail==='string'?data.detail:'Please check your answers.');submitted=true;status.textContent=data.message+' Reference: '+data.id;document.querySelectorAll('fieldset').forEach(f=>f.disabled=true);}
+catch(error){status.textContent=error.message+' Your answers remain here. If the connection failed after saving, retrying may create a second submission.';button.disabled=false;}
+});</script></html>

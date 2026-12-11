@@ -1,0 +1,740 @@
+[
+  {
+    "id": "q1",
+    "number": 1,
+    "title": "How would you describe your current level of technical experience?",
+    "section": "About You",
+    "section_id": "1",
+    "kind": "single",
+    "options": [
+      "Complete beginner",
+      "Beginner",
+      "Intermediate",
+      "Experienced practitioner",
+      "Advanced practitioner or specialist",
+      "Non-technical but interested in technology",
+      "Other"
+    ]
+  },
+  {
+    "id": "q2",
+    "number": 2,
+    "title": "What are your primary reasons for being part of Cyber Scallywags?",
+    "section": "About You",
+    "section_id": "1",
+    "kind": "multi",
+    "options": [
+      "Learning new skills",
+      "Improving existing skills",
+      "Meeting like-minded people",
+      "Career development",
+      "Professional networking",
+      "Building practical experience",
+      "Working on collaborative projects",
+      "Giving something back to the community",
+      "Mentoring or supporting others",
+      "Receiving mentoring and support",
+      "Exploring new technologies",
+      "Building confidence",
+      "Having fun",
+      "Other"
+    ]
+  },
+  {
+    "id": "q3",
+    "number": 3,
+    "title": "What were your expectations when you first joined Cyber Scallywags?",
+    "section": "About You",
+    "section_id": "1",
+    "kind": "text",
+    "options": []
+  },
+  {
+    "id": "q4",
+    "number": 4,
+    "title": "Have those expectations been met? Please explain your answer.",
+    "section": "About You",
+    "section_id": "1",
+    "kind": "text",
+    "options": []
+  },
+  {
+    "id": "q5",
+    "number": 5,
+    "title": "How would you rate your overall experience with Cyber Scallywags?",
+    "section": "Your Experience So Far",
+    "section_id": "2",
+    "kind": "single",
+    "options": [
+      "Very poor",
+      "Poor",
+      "Satisfactory",
+      "Good",
+      "Excellent",
+      "Not enough involvement to assess"
+    ]
+  },
+  {
+    "id": "q6",
+    "number": 6,
+    "title": "How would you rate the following aspects of the community?",
+    "section": "Your Experience So Far",
+    "section_id": "2",
+    "kind": "matrix",
+    "options": [
+      "Friendliness and inclusivity",
+      "Quality of presentations",
+      "Relevance of topics",
+      "Opportunities to learn",
+      "Opportunities to participate",
+      "Opportunities to collaborate",
+      "Communication",
+      "Organisation of events",
+      "Support from other members",
+      "Sense of belonging",
+      "Accessibility to beginners",
+      "Value to experienced practitioners"
+    ]
+  },
+  {
+    "id": "q7",
+    "number": 7,
+    "title": "What have you enjoyed most about being part of Cyber Scallywags?",
+    "section": "Your Experience So Far",
+    "section_id": "2",
+    "kind": "text",
+    "options": []
+  },
+  {
+    "id": "q8",
+    "number": 8,
+    "title": "What have you enjoyed least?",
+    "section": "Your Experience So Far",
+    "section_id": "2",
+    "kind": "text",
+    "options": []
+  },
+  {
+    "id": "q9",
+    "number": 9,
+    "title": "Have you gained any new skills, knowledge, confidence or opportunities through your involvement?",
+    "section": "Your Experience So Far",
+    "section_id": "2",
+    "kind": "text",
+    "options": []
+  },
+  {
+    "id": "q10",
+    "number": 10,
+    "title": "Do you feel welcome, included and comfortable contributing to the community? If not, what could we change?",
+    "section": "Your Experience So Far",
+    "section_id": "2",
+    "kind": "text",
+    "options": []
+  },
+  {
+    "id": "q11",
+    "number": 11,
+    "title": "What do you believe Cyber Scallywags currently does well?",
+    "section": "What Could We Do Better?",
+    "section_id": "3",
+    "kind": "text",
+    "options": []
+  },
+  {
+    "id": "q12",
+    "number": 12,
+    "title": "What do you believe we are not doing particularly well?",
+    "section": "What Could We Do Better?",
+    "section_id": "3",
+    "kind": "text",
+    "options": []
+  },
+  {
+    "id": "q13",
+    "number": 13,
+    "title": "What should we do more of?",
+    "section": "What Could We Do Better?",
+    "section_id": "3",
+    "kind": "text",
+    "options": []
+  },
+  {
+    "id": "q14",
+    "number": 14,
+    "title": "What should we do less of, or stop doing altogether?",
+    "section": "What Could We Do Better?",
+    "section_id": "3",
+    "kind": "text",
+    "options": []
+  },
+  {
+    "id": "q15",
+    "number": 15,
+    "title": "Is there anything preventing you from participating more actively?",
+    "section": "What Could We Do Better?",
+    "section_id": "3",
+    "kind": "multi",
+    "options": [
+      "Lack of time",
+      "Timing of events",
+      "Location of events",
+      "Travel or transport",
+      "Financial considerations",
+      "Lack of confidence",
+      "Technical skill level",
+      "Topics not relevant to my interests",
+      "Lack of awareness of activities",
+      "Uncertainty about how to get involved",
+      "Accessibility requirements",
+      "Other commitments",
+      "Nothing prevents me from participating",
+      "Other"
+    ]
+  },
+  {
+    "id": "q16",
+    "number": 16,
+    "title": "If you could change three things about Cyber Scallywags tomorrow, what would they be?",
+    "section": "What Could We Do Better?",
+    "section_id": "3",
+    "kind": "text",
+    "options": []
+  },
+  {
+    "id": "q17",
+    "number": 17,
+    "title": "Which topics would you like Cyber Scallywags to cover?",
+    "section": "Technical Topics and Areas of Interest",
+    "section_id": "4",
+    "kind": "multi",
+    "options": [
+      "Python",
+      "JavaScript and TypeScript",
+      "Web application development",
+      "Mobile application development",
+      "API development",
+      "Software architecture",
+      "Software testing and quality assurance",
+      "Git and GitHub",
+      "Open-source development",
+      "Data engineering",
+      "Data science",
+      "Data analytics and visualisation",
+      "Data architecture",
+      "SQL and relational databases",
+      "Graph databases and Neo4j",
+      "Knowledge graphs and ontologies",
+      "Data governance and quality",
+      "AI fundamentals",
+      "Generative AI",
+      "Large language models",
+      "AI agents and agentic frameworks",
+      "Machine learning",
+      "Retrieval-augmented generation (RAG)",
+      "Running AI models locally",
+      "Responsible and ethical AI",
+      "Linux",
+      "Docker and containerisation",
+      "Kubernetes",
+      "Cloud computing",
+      "DevOps and CI/CD",
+      "Cybersecurity",
+      "Networking",
+      "Self-hosting and home labs",
+      "System monitoring and observability",
+      "UI/UX design",
+      "Digital art and graphic design",
+      "Game development",
+      "Robotics",
+      "Raspberry Pi and Arduino",
+      "Internet of Things (IoT)",
+      "3D printing",
+      "Emerging technologies",
+      "Project management",
+      "Agile delivery",
+      "Business analysis",
+      "Entrepreneurship",
+      "Career development",
+      "Interview preparation",
+      "CV and portfolio development",
+      "Presentation and communication skills",
+      "Digital literacy"
+    ]
+  },
+  {
+    "id": "q18",
+    "number": 18,
+    "title": "Are there any topics or technologies not listed above that you would like us to explore?",
+    "section": "Technical Topics and Areas of Interest",
+    "section_id": "4",
+    "kind": "text",
+    "options": []
+  },
+  {
+    "id": "q19",
+    "number": 19,
+    "title": "Which three topics would be your highest priorities?",
+    "section": "Technical Topics and Areas of Interest",
+    "section_id": "4",
+    "kind": "text",
+    "options": []
+  },
+  {
+    "id": "q20",
+    "number": 20,
+    "title": "Are there any subjects you would be interested in learning about but currently find intimidating or difficult to approach?",
+    "section": "Technical Topics and Areas of Interest",
+    "section_id": "4",
+    "kind": "text",
+    "options": []
+  },
+  {
+    "id": "q21",
+    "number": 21,
+    "title": "What types of activities would you like us to organise?",
+    "section": "Events, Workshops and Learning",
+    "section_id": "5",
+    "kind": "multi",
+    "options": [
+      "Short technical presentations",
+      "Lightning talks",
+      "Guest speakers",
+      "Hands-on workshops",
+      "Beginner-friendly tutorials",
+      "Advanced technical workshops",
+      "Structured training courses",
+      "Self-paced learning programmes",
+      "Coding challenges",
+      "Hackathons",
+      "Collaborative development sessions",
+      "Project demonstrations",
+      "Technical discussion groups",
+      "Ask-an-expert sessions",
+      "Mentoring sessions",
+      "Career development sessions",
+      "Social events",
+      "Informal networking",
+      "Other"
+    ]
+  },
+  {
+    "id": "q22",
+    "number": 22,
+    "title": "How would you prefer activities to be delivered?",
+    "section": "Events, Workshops and Learning",
+    "section_id": "5",
+    "kind": "single",
+    "options": [
+      "In person",
+      "Online live sessions",
+      "Hybrid sessions",
+      "Recorded presentations",
+      "Self-paced tutorials",
+      "Written learning materials",
+      "A combination of the above"
+    ]
+  },
+  {
+    "id": "q23",
+    "number": 23,
+    "title": "How frequently would you like us to organise activities?",
+    "section": "Events, Workshops and Learning",
+    "section_id": "5",
+    "kind": "single",
+    "options": [
+      "Weekly",
+      "Fortnightly",
+      "Monthly",
+      "Quarterly",
+      "Dependent on the activity"
+    ]
+  },
+  {
+    "id": "q24",
+    "number": 24,
+    "title": "What days and times would work best for you?",
+    "section": "Events, Workshops and Learning",
+    "section_id": "5",
+    "kind": "text",
+    "options": []
+  },
+  {
+    "id": "q25",
+    "number": 25,
+    "title": "Would you be interested in dedicated specialist groups within Cyber Scallywags?",
+    "section": "Events, Workshops and Learning",
+    "section_id": "5",
+    "kind": "multi",
+    "options": [
+      "Pythonista Social Club \u2013 Python and software development",
+      "Graphinista Social Club \u2013 graph technologies and knowledge graphs",
+      "Datanista Social Club \u2013 data engineering, analytics and data science",
+      "Artificial intelligence and AI agents",
+      "Cybersecurity",
+      "DevOps and infrastructure",
+      "Creative technologies",
+      "Other specialist groups"
+    ]
+  },
+  {
+    "id": "q26",
+    "number": 26,
+    "title": "What would your ideal Cyber Scallywags event look like?",
+    "section": "Events, Workshops and Learning",
+    "section_id": "5",
+    "kind": "text",
+    "options": []
+  },
+  {
+    "id": "q27",
+    "number": 27,
+    "title": "Would you be interested in participating in collaborative community projects?",
+    "section": "Community Projects and Practical Experience",
+    "section_id": "6",
+    "kind": "single",
+    "options": [
+      "Definitely",
+      "Possibly",
+      "Not currently",
+      "No"
+    ]
+  },
+  {
+    "id": "q28",
+    "number": 28,
+    "title": "What types of projects would interest you?",
+    "section": "Community Projects and Practical Experience",
+    "section_id": "6",
+    "kind": "multi",
+    "options": [
+      "Open-source software",
+      "Technology for social good",
+      "Supporting charities and community organisations",
+      "Supporting local businesses",
+      "Artificial intelligence applications",
+      "Data-driven applications",
+      "Experimental and innovative projects",
+      "Educational resources",
+      "Personal portfolio projects",
+      "Commercial or entrepreneurial initiatives",
+      "Other"
+    ]
+  },
+  {
+    "id": "q29",
+    "number": 29,
+    "title": "What would you most like to gain from participating in a project?",
+    "section": "Community Projects and Practical Experience",
+    "section_id": "6",
+    "kind": "text",
+    "options": []
+  },
+  {
+    "id": "q30",
+    "number": 30,
+    "title": "Are there any projects or ideas you would like to propose to the community?",
+    "section": "Community Projects and Practical Experience",
+    "section_id": "6",
+    "kind": "text",
+    "options": []
+  },
+  {
+    "id": "q31",
+    "number": 31,
+    "title": "What support would help you participate in collaborative projects?",
+    "section": "Community Projects and Practical Experience",
+    "section_id": "6",
+    "kind": "multi",
+    "options": [
+      "Technical mentoring",
+      "Access to development infrastructure",
+      "Training and learning materials",
+      "Project management support",
+      "Access to software and tools",
+      "Help finding collaborators",
+      "Clear project requirements",
+      "Guidance on contributing to open-source projects",
+      "Other"
+    ]
+  },
+  {
+    "id": "q32",
+    "number": 32,
+    "title": "What areas of your personal or professional development could the community help you with?",
+    "section": "Mutual Support and Mentoring",
+    "section_id": "7",
+    "kind": "text",
+    "options": []
+  },
+  {
+    "id": "q33",
+    "number": 33,
+    "title": "Would you be interested in receiving support in any of the following areas?",
+    "section": "Mutual Support and Mentoring",
+    "section_id": "7",
+    "kind": "multi",
+    "options": [
+      "Learning a new technology",
+      "Improving technical skills",
+      "Building confidence",
+      "Career progression",
+      "Finding employment",
+      "Changing careers",
+      "Developing a portfolio",
+      "Starting a business",
+      "Developing a project idea",
+      "Professional networking",
+      "Other"
+    ]
+  },
+  {
+    "id": "q34",
+    "number": 34,
+    "title": "Would you be interested in having a mentor or learning buddy?",
+    "section": "Mutual Support and Mentoring",
+    "section_id": "7",
+    "kind": "text",
+    "options": []
+  },
+  {
+    "id": "q35",
+    "number": 35,
+    "title": "Do you have skills, knowledge or experience that you would be willing to share with other members?",
+    "section": "Mutual Support and Mentoring",
+    "section_id": "7",
+    "kind": "text",
+    "options": []
+  },
+  {
+    "id": "q36",
+    "number": 36,
+    "title": "How could Cyber Scallywags make it easier for members to ask for help and support one another?",
+    "section": "Mutual Support and Mentoring",
+    "section_id": "7",
+    "kind": "text",
+    "options": []
+  },
+  {
+    "id": "q37",
+    "number": 37,
+    "title": "Would you be interested in contributing to Cyber Scallywags in any of the following ways?",
+    "section": "Getting More Involved",
+    "section_id": "8",
+    "kind": "multi",
+    "options": [
+      "Delivering presentations",
+      "Running workshops",
+      "Creating tutorials",
+      "Writing articles",
+      "Mentoring members",
+      "Helping beginners",
+      "Contributing to projects",
+      "Organising events",
+      "Supporting community administration",
+      "Helping with social media",
+      "Developing learning resources",
+      "Supporting infrastructure",
+      "Promoting the organisation",
+      "Providing feedback and ideas",
+      "Participating without additional responsibilities",
+      "Other"
+    ]
+  },
+  {
+    "id": "q38",
+    "number": 38,
+    "title": "Is there anything stopping you from contributing in a way that you would like to?",
+    "section": "Getting More Involved",
+    "section_id": "8",
+    "kind": "text",
+    "options": []
+  },
+  {
+    "id": "q39",
+    "number": 39,
+    "title": "What could we do to make contributing easier, more enjoyable or more rewarding?",
+    "section": "Getting More Involved",
+    "section_id": "8",
+    "kind": "text",
+    "options": []
+  },
+  {
+    "id": "q40",
+    "number": 40,
+    "title": "How effective is our current communication with members?",
+    "section": "Communication and Community Engagement",
+    "section_id": "9",
+    "kind": "text",
+    "options": []
+  },
+  {
+    "id": "q41",
+    "number": 41,
+    "title": "How would you prefer to receive information and engage with the community?",
+    "section": "Communication and Community Engagement",
+    "section_id": "9",
+    "kind": "multi",
+    "options": [
+      "Email",
+      "WhatsApp",
+      "Discord",
+      "Slack",
+      "LinkedIn",
+      "Cyber Scallywags website",
+      "Regular newsletter",
+      "In-person meetings",
+      "Other"
+    ]
+  },
+  {
+    "id": "q42",
+    "number": 42,
+    "title": "What information would you like us to communicate more regularly?",
+    "section": "Communication and Community Engagement",
+    "section_id": "9",
+    "kind": "multi",
+    "options": [
+      "Upcoming events",
+      "Community projects",
+      "Learning opportunities",
+      "Technical resources",
+      "Member achievements",
+      "Employment opportunities",
+      "Volunteering opportunities",
+      "Funding opportunities",
+      "Community news",
+      "Organisational decisions and future plans"
+    ]
+  },
+  {
+    "id": "q43",
+    "number": 43,
+    "title": "Do you feel that members have sufficient opportunities to influence the direction of Cyber Scallywags?",
+    "section": "Communication and Community Engagement",
+    "section_id": "9",
+    "kind": "text",
+    "options": []
+  },
+  {
+    "id": "q44",
+    "number": 44,
+    "title": "How could we improve transparency, communication and member involvement in decision-making?",
+    "section": "Communication and Community Engagement",
+    "section_id": "9",
+    "kind": "text",
+    "options": []
+  },
+  {
+    "id": "q45",
+    "number": 45,
+    "title": "What would you like Cyber Scallywags to become over the next 12 months?",
+    "section": "The Future of Cyber Scallywags",
+    "section_id": "10",
+    "kind": "text",
+    "options": []
+  },
+  {
+    "id": "q46",
+    "number": 46,
+    "title": "What would you like Cyber Scallywags to become over the next three to five years?",
+    "section": "The Future of Cyber Scallywags",
+    "section_id": "10",
+    "kind": "text",
+    "options": []
+  },
+  {
+    "id": "q47",
+    "number": 47,
+    "title": "Which of the following should be priorities for the organisation?",
+    "section": "The Future of Cyber Scallywags",
+    "section_id": "10",
+    "kind": "multi",
+    "options": [
+      "Building an active and supportive technology community",
+      "Providing accessible technical education",
+      "Developing practical collaborative projects",
+      "Establishing physical community and technology hubs",
+      "Supporting charities and community organisations",
+      "Improving digital inclusion",
+      "Supporting employment and career development",
+      "Building relationships with businesses and educational institutions",
+      "Providing shared technical infrastructure",
+      "Supporting innovation and entrepreneurship",
+      "Developing mentoring programmes",
+      "Creating freely available educational resources"
+    ]
+  },
+  {
+    "id": "q48",
+    "number": 48,
+    "title": "What would make Cyber Scallywags indispensable to you as a community?",
+    "section": "The Future of Cyber Scallywags",
+    "section_id": "10",
+    "kind": "text",
+    "options": []
+  },
+  {
+    "id": "q49",
+    "number": 49,
+    "title": "How likely are you to recommend Cyber Scallywags to someone else?",
+    "section": "The Future of Cyber Scallywags",
+    "section_id": "10",
+    "kind": "rating",
+    "options": []
+  },
+  {
+    "id": "q50",
+    "number": 50,
+    "title": "What are we getting wrong?",
+    "section": "Your Unfiltered Feedback",
+    "section_id": "11",
+    "kind": "text",
+    "options": []
+  },
+  {
+    "id": "q51",
+    "number": 51,
+    "title": "What opportunities do you think we are missing?",
+    "section": "Your Unfiltered Feedback",
+    "section_id": "11",
+    "kind": "text",
+    "options": []
+  },
+  {
+    "id": "q52",
+    "number": 52,
+    "title": "Is there anything you have wanted to tell us but have not previously felt comfortable raising?",
+    "section": "Your Unfiltered Feedback",
+    "section_id": "11",
+    "kind": "text",
+    "options": []
+  },
+  {
+    "id": "q53",
+    "number": 53,
+    "title": "What is the single most important thing we could do to improve your experience?",
+    "section": "Your Unfiltered Feedback",
+    "section_id": "11",
+    "kind": "text",
+    "options": []
+  },
+  {
+    "id": "q54",
+    "number": 54,
+    "title": "If you were responsible for running Cyber Scallywags, what would you do differently?",
+    "section": "Your Unfiltered Feedback",
+    "section_id": "11",
+    "kind": "text",
+    "options": []
+  },
+  {
+    "id": "q55",
+    "number": 55,
+    "title": "Is there anything else you would like to share, suggest or ask?",
+    "section": "Your Unfiltered Feedback",
+    "section_id": "11",
+    "kind": "text",
+    "options": []
+  }
+]
